@@ -12,7 +12,8 @@ import { load } from "./gen-map.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const MAP_URL = "https://github.com/scores-patch-points/scores-patch-points";
-export const BRIEF_URL = "https://raw.githubusercontent.com/scores-patch-points/penelope/main/BRIEF.md";
+export const ARCHIVE_URL = "https://github.com/scores-patch-points/archive/blob/main/INDEX.md";
+const HISTORY = `What has been tried and what is established: ${ARCHIVE_URL} (private; or \`gh api repos/scores-patch-points/archive/contents/INDEX.md -H "Accept: application/vnd.github.raw"\`). Read it before you design an experiment; put finished or abandoned experiment work there.`;
 export const rules = () => JSON.parse(fs.readFileSync(path.join(HERE, "rules.json"), "utf8")).rules;
 
 // the card body without its heading line (the italic provenance line, e.g. the package and runtime, stays)
@@ -47,7 +48,7 @@ export function kitFor(repo, { cards, manifest, survey, ruleList }) {
     "",
     "## Before you start",
     `- \`git fetch\`; work from \`origin/${branch}\` and name the commit you read.`,
-    `- The research rules and what is already established: ${BRIEF_URL}.`,
+    `- ${HISTORY}`,
     "",
   ].join("\n");
 }
@@ -71,7 +72,7 @@ export function blockFor(repo, { survey, ruleList }) {
     doors,
     `- Gate (run it before you finish): ${gate}`,
     `- Siblings: ${sibs}`,
-    `- Research rules and what is established: ${BRIEF_URL}.`,
+    `- ${HISTORY}`,
     "",
     "Rules in every repo of the nexus:",
     ...ruleList.map((r, i) => `${i + 1}. ${r.rule}`),
