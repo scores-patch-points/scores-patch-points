@@ -569,6 +569,20 @@
    }
   },
   {
+   "name": "archive",
+   "account": "scores-patch-points",
+   "level": "L3",
+   "summary": "the history of experiments: records, results and removed code",
+   "private": true,
+   "doors": [],
+   "gate": {
+    "cmd": null,
+    "why": "archive: records, not code to run"
+   },
+   "siblings": [],
+   "placement": "map"
+  },
+  {
    "name": "khora-archive",
    "account": "scores-patch-points",
    "level": "L3",

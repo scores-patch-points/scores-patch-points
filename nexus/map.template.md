@@ -74,6 +74,7 @@ L0  THE FOLD  (the commons — the whole system)
 │   └── proteus           makes projected files (the virtual mp4) from pharos placements  (⚑ placement proposed)
 │
 ├── L3  THE ARCHIVES  (memory: frozen, read-only, superseded-not-edited)
+│   ├── archive                           history of experiments (INDEX.md)
 │   ├── khora-archive                     frozen prior khora
 │   ├── khora-polyglot-session-2026-10-05 results/notes/design docs (no code)
 │   └── eo-teachings                      verified byte-addressed teaching snips
@@ -130,6 +131,7 @@ Frozen memory. Superseded-not-edited (Ostrom: monitoring without rewriting the
 record). Do not start new work here; bring what is needed *out* into a live
 holon.
 
+{{card:archive}}
 {{card:khora-archive}}
 {{card:khora-polyglot-session-2026-10-05}}
 {{card:eo-teachings}}

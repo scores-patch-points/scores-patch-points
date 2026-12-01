@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generateKits, readKits, kitFor, needsKit, rules, MAP_URL, BRIEF_URL } from "./gen-kits.mjs";
+import { generateKits, readKits, kitFor, needsKit, rules, MAP_URL, ARCHIVE_URL } from "./gen-kits.mjs";
 import { load } from "./gen-map.mjs";
 import { checkNexus } from "./check-nexus.mjs";
 import fs from "node:fs";
@@ -18,7 +18,7 @@ test("every kit says what the repo is and is not, its doors, gate and siblings, 
   assert.ok(Object.keys(kits).length >= 15, "the 15 repos that had no CLAUDE.md on 2026-11-18");
   for (const [n, t] of Object.entries(kits)) {
     assert.match(t, new RegExp(`^# ${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}: `), `${n}: title`);
-    assert.match(t, /no wrong door/); assert.ok(t.includes(MAP_URL)); assert.ok(t.includes(BRIEF_URL));
+    assert.match(t, /no wrong door/); assert.ok(t.includes(MAP_URL)); assert.ok(t.includes(ARCHIVE_URL));
     assert.match(t, /\*\*Does:\*\*/); assert.match(t, /\*\*Doesn't include:\*\*/);
     assert.match(t, /## Doors, gate, siblings/);
     for (const r of rules()) assert.ok(t.includes(r.rule), `${n}: rule missing: ${r.rule.slice(0, 30)}`);
