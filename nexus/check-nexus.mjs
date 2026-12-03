@@ -28,6 +28,8 @@ export function checkNexus({ template, cards, manifest, survey, readme, liveName
     if (r.level && !LEVELS.has(r.level)) out.push(`${at}: unknown level "${r.level}"`);
     if (r.ci != null && (r.ci.workflow !== "managed" || typeof r.ci.gate !== "boolean")) out.push(`${at}: "ci" must be { workflow: "managed", gate: true|false, gateWhy }`);
     if (r.ci?.gate && !r.gate?.cmd) out.push(`${at}: ci.gate is true but the manifest names no gate command`);
+    for (const s of r.ci?.checkouts ?? []) { const t = repos.find((x) => x.name === s); if (!t || t.private || t.account !== "scores-patch-points") out.push(`${at}: ci.checkouts names ${s}, which is not a public scores-patch-points repo on the map`); }
+    for (const x of r.ci?.setup ?? []) if (!x?.name || !x?.run || x.run.includes("\n")) out.push(`${at}: every ci.setup row needs a name and a one-line run`);
     if (r.kit != null && r.kit !== "managed" && r.kit !== "block") out.push(`${at}: "kit" must be "managed", "block" or absent`);
     if (!Array.isArray(r.doors)) out.push(`${at}: "doors" must be a list (empty is a typed gap, shown as such)`);
     if (!r.gate || !("cmd" in r.gate)) out.push(`${at}: no "gate" ({ cmd } or { cmd: null, why })`);

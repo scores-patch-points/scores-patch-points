@@ -17,6 +17,8 @@ export const KIT_URL = (name) => `https://raw.githubusercontent.com/scores-patch
 
 export const GUARD_URL = (file) => `https://raw.githubusercontent.com/scores-patch-points/scores-patch-points/main/nexus/guards/${file}`;
 
+export const CLONE_URL = (name) => `https://github.com/scores-patch-points/${name}.git`;
+
 export function ciFor(repo) {
   const steps = [
     "      - uses: actions/checkout@v4",
@@ -44,6 +46,12 @@ export function ciFor(repo) {
     "          if [ -f gym/text-regex-baseline.jsonl ] || [ -f text-regex-baseline.jsonl ]; then node .nexus-text-regex-ratchet.mjs; else",
     '            echo "::notice::the text-regex ratchet checked NOTHING here: this repo has no text-regex-baseline.jsonl. Copy nexus/guards/text-regex-ratchet.mjs, run it with --record --why \'initial baseline\', and commit the baseline."; fi',
   );
+  // WHAT THE GATE NEEDS BESIDE THE CHECKOUT. A gate that imports a sibling (../../<repo>) or reads data a command installs is not verified in a clean
+  // checkout until the workflow puts them there: ci.checkouts names the sibling repos (cloned beside this one, at their default branch), ci.setup the commands.
+  if (repo.ci.gate) {
+    for (const s of repo.ci.checkouts ?? []) steps.push(`      - name: check out the sibling ${s} beside this repo (the gate needs it)`, "        run: |", `          git clone --depth 1 ${CLONE_URL(s)} "$GITHUB_WORKSPACE/../${s}"`);
+    for (const x of repo.ci.setup ?? []) steps.push(`      - name: ${x.name.replace(/[:#]/g, " ")}`, "        run: |", `          ${x.run}`);
+  }
   if (repo.ci.gate && repo.gate?.cmd) steps.push(`      - name: gate (${repo.gate.cmd.replace(/[:#]/g, " ")})`, "        run: |", `          ${repo.gate.cmd}`);
   else steps.push("      - name: gate is a typed gap", "        run: |", `          echo "::notice::gate is a typed gap: ${(repo.ci.gateWhy ?? repo.gate?.why ?? "not verified").replace(/"/g, "'")}. Name one in nexus/nexus.json (scores-patch-points) and regenerate."`);
   return [

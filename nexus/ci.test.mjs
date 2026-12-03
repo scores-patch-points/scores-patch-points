@@ -58,3 +58,16 @@ test("a generated workflow is valid YAML where it matters: no step name holds a 
   const l = load();
   for (const r of l.manifest.repos.filter((x) => x.ci?.workflow === "managed")) for (const m of ciFor(r).matchAll(/^ +- name: (.*)$/gm)) assert.ok(!m[1].includes(": ") && !m[1].includes(" #"), `${r.name}: step name ${JSON.stringify(m[1])}`);
 });
+
+test("a gate that needs siblings gets them: each ci.checkouts repo is cloned beside this one, then ci.setup runs, all before the gate", () => {
+  const l = load();
+  for (const r of ciTargets(l.manifest).filter((x) => x.ci.gate)) {
+    const t = ciFor(r), gate = t.indexOf("- name: gate (");
+    for (const s of r.ci.checkouts ?? []) { const at = t.indexOf(`${s}.git "$GITHUB_WORKSPACE/../${s}"`); assert.ok(at > 0 && at < gate, `${r.name}: clones ${s} before the gate`); }
+    for (const x of r.ci.setup ?? []) { const at = t.indexOf(x.run); assert.ok(at > 0 && at < gate, `${r.name}: runs setup before the gate`); }
+  }
+  const pen = ciFor(l.manifest.repos.find((r) => r.name === "penelope"));
+  assert.match(pen, /\.\.\/pharos"/); assert.match(pen, /\.\.\/Zenodotus"/); assert.match(pen, /fetch-priors\.mjs/);
+  const f = full(), m = clone(f.manifest); m.repos.find((r) => r.name === "penelope").ci.checkouts = ["khora-archive"];
+  assert.ok(checkNexus({ ...f, manifest: m }).some((p) => /not a public scores-patch-points repo/.test(p)));
+});
