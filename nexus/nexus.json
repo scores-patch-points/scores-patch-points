@@ -216,7 +216,15 @@
     "janus"
    ],
    "placement": "map",
-   "kit": "block"
+   "kit": "block",
+   "ci": {
+    "workflow": "managed",
+    "gate": true,
+    "gateWhy": null,
+    "checkouts": [
+     "Zenodotus"
+    ]
+   }
   },
   {
    "name": "janus",
@@ -261,7 +269,17 @@
    "ci": {
     "workflow": "managed",
     "gate": true,
-    "gateWhy": null
+    "gateWhy": null,
+    "checkouts": [
+     "pharos",
+     "Zenodotus"
+    ],
+    "setup": [
+     {
+      "name": "the reader priors, from the hash-pinned Zenodotus release",
+      "run": "node ../Zenodotus/scripts/fetch-priors.mjs"
+     }
+    ]
    },
    "kit": "block"
   },
