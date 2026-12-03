@@ -446,7 +446,7 @@ Where the nexus stands: a read-only survey of the public repos on 2026-11-18 (`n
 | `the-fold` | yes | NO | 4 | `npm test` | NO | typed gap |
 | `heimdall` | yes | NO | 2 | `npm test` | NO | typed gap |
 | `Alhazen` | yes | NO | 1 | typed gap | NO | typed gap |
-| `Zenodotus` | yes | NO | 2 | typed gap | NO | typed gap |
+| `Zenodotus` | yes | NO | 2 | `node --test native/tests/reading-baseline.test.mjs native/tests/link-writer-gap.test.mjs` | NO | typed gap |
 | `eodb` | yes | NO | 2 | typed gap | NO | typed gap |
 | `hyphae` | yes | NO | 4 | typed gap | NO | typed gap |
 | `holodeck-proxy` | yes | NO | 1 | typed gap | NO | typed gap |

@@ -389,16 +389,27 @@
    "summary": "the living corpus",
    "doors": [],
    "gate": {
-    "cmd": null,
-    "why": "not verified on 2026-11-18"
+    "cmd": "node --test native/tests/reading-baseline.test.mjs native/tests/link-writer-gap.test.mjs",
+    "why": null
    },
-   "siblings": [],
+   "siblings": [
+    "pharos"
+   ],
    "placement": "map",
    "kit": "managed",
    "ci": {
     "workflow": "managed",
-    "gate": false,
-    "gateWhy": "not verified in a clean checkout"
+    "gate": true,
+    "gateWhy": null,
+    "checkouts": [
+     "pharos"
+    ],
+    "setup": [
+     {
+      "name": "the reader priors, from the hash-pinned release of this repo",
+      "run": "node scripts/fetch-priors.mjs"
+     }
+    ]
    }
   },
   {
