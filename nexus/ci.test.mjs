@@ -71,3 +71,9 @@ test("a gate that needs siblings gets them: each ci.checkouts repo is cloned bes
   const f = full(), m = clone(f.manifest); m.repos.find((r) => r.name === "penelope").ci.checkouts = ["khora-archive"];
   assert.ok(checkNexus({ ...f, manifest: m }).some((p) => /not a public scores-patch-points repo/.test(p)));
 });
+
+test("Zenodotus's gate runs the reading-baseline guard, with pharos beside it and the priors fetched (it failed unseen while the gate was a typed gap)", () => {
+  const z = ciFor(load().manifest.repos.find((r) => r.name === "Zenodotus"));
+  assert.match(z, /node --test .*native\/tests\/reading-baseline\.test\.mjs/); assert.match(z, /link-writer-gap\.test\.mjs/);
+  assert.match(z, /\.\.\/pharos"/); assert.match(z, /node scripts\/fetch-priors\.mjs/); assert.doesNotMatch(z, /gate is a typed gap/);
+});
