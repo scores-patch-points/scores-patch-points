@@ -64,6 +64,7 @@ L0  THE FOLD  (the commons — the whole system)
 │   ├── heimdall          distributed local inference (the fleet)
 │   ├── Alhazen           the optics pipeline (documents → legible)
 │   ├── Zenodotus         the living corpus (live_priors)
+│   ├── Panini            the reader: grammar tables and parsing  (⚑ placement proposed)
 │   ├── eodb              the event layer (matrix-events)
 │   ├── hyphae            seal what you write
 │   ├── holodeck-proxy    no-record web gateway
@@ -221,9 +222,21 @@ another holon's job; if you need it done, assign it in the owning holon.
   categories from the corpus-sources doc, plus children's books (`18-`); fetch
   scripts for every API-accessible source; 2,100+ documents, each ≥ 600 words
   (one deliberate exception); holds derived priors.
-- **Doesn't include:** the reading machinery (khora reads; the corpus is source,
-  not reader); the surface that displays it.
+- **Doesn't include:** the reading machinery (Panini and khora read; the corpus is
+  source, not reader); the surface that displays it.
 - **Finds at:** `README.md`; `SOURCES.md`; `POLICIES.md`; `derived-priors/`.
+
+### Panini — the reader
+*`scores-patch-points/Panini`*
+
+- **Does:** reads natural language: the parsers, the grammar loader, the role
+  labels and clauses (`reader/`), and the grammar tables learned from treebanks
+  (`tables/`). Releases only data whose licence allows commercial use.
+- **Doesn't include:** the texts (Zenodotus holds them); the chat; the log
+  (pharos). Not here yet: the front door, referent tracking, the holograph tree
+  and claim cutting (still in Zenodotus `native/`).
+- **Finds at:** `README.md`; `HOW-WE-READ.md`; `MOVE-PLAN.md`; `reader/`;
+  `tables/`.
 
 ### eodb — the event layer
 *pkg `matrix-events` · `scores-patch-points/eodb`*
@@ -447,6 +460,7 @@ Where the nexus stands: a read-only survey of the public repos on 2026-11-18 (`n
 | `heimdall` | yes | NO | 2 | `npm test` | NO | typed gap |
 | `Alhazen` | yes | NO | 1 | typed gap | NO | typed gap |
 | `Zenodotus` | yes | NO | 2 | `node --test native/tests/reading-baseline.test.mjs native/tests/link-writer-gap.test.mjs` | NO | typed gap |
+| `Panini` | NO | NO | 0 | `node --test reader/tests/reading-baseline.test.mjs` | NO | typed gap |
 | `eodb` | yes | NO | 2 | typed gap | NO | typed gap |
 | `hyphae` | yes | NO | 4 | typed gap | NO | typed gap |
 | `holodeck-proxy` | yes | NO | 1 | typed gap | NO | typed gap |

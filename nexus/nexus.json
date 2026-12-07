@@ -393,7 +393,8 @@
     "why": null
    },
    "siblings": [
-    "pharos"
+    "pharos",
+    "Panini"
    ],
    "placement": "map",
    "kit": "managed",
@@ -402,7 +403,8 @@
     "gate": true,
     "gateWhy": null,
     "checkouts": [
-     "pharos"
+     "pharos",
+     "Panini"
     ],
     "setup": [
      {
@@ -410,6 +412,28 @@
       "run": "node scripts/fetch-priors.mjs"
      }
     ]
+   }
+  },
+  {
+   "name": "Panini",
+   "account": "scores-patch-points",
+   "level": "L2-satellite",
+   "summary": "the reader: grammar tables and parsing",
+   "doors": [],
+   "gate": {
+    "cmd": "node --test reader/tests/reading-baseline.test.mjs",
+    "why": null
+   },
+   "siblings": [
+    "janus",
+    "Zenodotus"
+   ],
+   "placement": "proposed",
+   "kit": "managed",
+   "ci": {
+    "workflow": "managed",
+    "gate": true,
+    "gateWhy": null
    }
   },
   {
