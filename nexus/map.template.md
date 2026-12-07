@@ -64,6 +64,7 @@ L0  THE FOLD  (the commons — the whole system)
 │   ├── heimdall          distributed local inference (the fleet)
 │   ├── Alhazen           the optics pipeline (documents → legible)
 │   ├── Zenodotus         the living corpus (live_priors)
+│   ├── Panini            the reader: grammar tables and parsing  (⚑ placement proposed)
 │   ├── eodb              the event layer (matrix-events)
 │   ├── hyphae            seal what you write
 │   ├── holodeck-proxy    no-record web gateway
@@ -115,6 +116,7 @@ another holon's job; if you need it done, assign it in the owning holon.
 {{card:heimdall}}
 {{card:Alhazen}}
 {{card:Zenodotus}}
+{{card:Panini}}
 {{card:eodb}}
 {{card:hyphae}}
 {{card:holodeck-proxy}}
