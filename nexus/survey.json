@@ -164,6 +164,15 @@
    "brief": false,
    "ciWorkflows": 1,
    "mainProtected": false
+  },
+  "Panini": {
+   "defaultBranch": "main",
+   "claudeMd": false,
+   "agentsMd": false,
+   "readme": true,
+   "brief": false,
+   "ciWorkflows": 0,
+   "mainProtected": false
   }
  }
 }
