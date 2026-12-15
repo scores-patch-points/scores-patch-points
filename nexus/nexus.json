@@ -412,7 +412,12 @@
       "name": "the reader priors, from the hash-pinned release of this repo",
       "run": "node scripts/fetch-priors.mjs"
      }
-    ]
+    ],
+    "env": {
+     "PHAROS_HOME": "${{ github.workspace }}/../pharos",
+     "FOLD_LIBRARY": "${{ github.workspace }}",
+     "KHORA_PRIORS_DIR": "${{ github.workspace }}/../janus/priors"
+    }
    },
    "independence": {
     "ratchet": true,

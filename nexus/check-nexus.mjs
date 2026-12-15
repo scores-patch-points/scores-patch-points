@@ -29,6 +29,7 @@ export function checkNexus({ template, cards, manifest, survey, readme, liveName
     if (r.ci != null && (r.ci.workflow !== "managed" || typeof r.ci.gate !== "boolean")) out.push(`${at}: "ci" must be { workflow: "managed", gate: true|false, gateWhy }`);
     if (r.ci?.gate && !r.gate?.cmd) out.push(`${at}: ci.gate is true but the manifest names no gate command`);
     if (r.ci?.checkouts?.length && !r.independence?.ratchet) out.push(`${at}: ci.checkouts clones other repos, so it cannot be independent: remove them or set independence.ratchet (nexus rule 15)`);
+    if (r.ci?.env && !r.independence?.ratchet) out.push(`${at}: ci.env hands the gate folders of other repos, so it cannot be independent (nexus rule 15)`);
     for (const s of r.ci?.checkouts ?? []) { const t = repos.find((x) => x.name === s); if (!t || t.private || t.account !== "scores-patch-points") out.push(`${at}: ci.checkouts names ${s}, which is not a public scores-patch-points repo on the map`); }
     for (const x of r.ci?.setup ?? []) if (!x?.name || !x?.run || x.run.includes("\n")) out.push(`${at}: every ci.setup row needs a name and a one-line run`);
     if (r.kit != null && r.kit !== "managed" && r.kit !== "block") out.push(`${at}: "kit" must be "managed", "block" or absent`);

@@ -55,7 +55,10 @@ export function ciFor(repo, made = null) {
     for (const s of repo.ci.checkouts ?? []) steps.push(`      - name: check out the sibling ${s} beside this repo (the gate needs it)`, "        run: |", `          git clone --depth 1 ${CLONE_URL(s)} "$GITHUB_WORKSPACE/../${s}"`);
     for (const x of repo.ci.setup ?? []) steps.push(`      - name: ${x.name.replace(/[:#]/g, " ")}`, "        run: |", `          ${x.run}`);  // regex-ok: YAML plain-scalar characters
   }
-  if (repo.ci.gate && repo.gate?.cmd) steps.push(`      - name: gate (${repo.gate.cmd.replace(/[:#]/g, " ")})`, "        run: |", `          ${repo.gate.cmd}`);  // regex-ok: YAML plain-scalar characters
+  // What the gate is HANDED (nexus rule 15): a library or data folder the repo's checks need, named here because the repo looks for none. Only a repo that
+  // still clones siblings for its gate has any (the map's check refuses it on an independent one).
+  const handed = Object.entries(repo.ci.env ?? {}).map(([k, v]) => `          ${k}: ${v}`);
+  if (repo.ci.gate && repo.gate?.cmd) steps.push(`      - name: gate (${repo.gate.cmd.replace(/[:#]/g, " ")})`, ...(handed.length ? ["        env:", ...handed] : []), "        run: |", `          ${repo.gate.cmd}`);  // regex-ok: YAML plain-scalar characters
   else steps.push("      - name: gate is a typed gap", "        run: |", `          echo "::notice::gate is a typed gap: ${(repo.ci.gateWhy ?? repo.gate?.why ?? "not verified").replace(/"/g, "'")}. Name one in nexus/nexus.json (scores-patch-points) and regenerate."`);  // regex-ok: shell quoting
   return [
     HEAD,

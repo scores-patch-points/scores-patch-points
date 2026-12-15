@@ -105,3 +105,11 @@ test("Zenodotus's gate runs the reading-baseline guard, with pharos beside it an
   assert.match(z, /node --test .*native\/tests\/reading-baseline\.test\.mjs/); assert.match(z, /link-writer-gap\.test\.mjs/);
   assert.match(z, /\.\.\/pharos"/); assert.match(z, /node scripts\/fetch-priors\.mjs/); assert.doesNotMatch(z, /gate is a typed gap/);
 });
+
+test("a gate that is handed folders says so in its step, and only a repo that still clones siblings may be handed any", () => {
+  const l = load(), z = ciFor(l.manifest.repos.find((r) => r.name === "Zenodotus"));
+  assert.match(z, /- name: gate \(.*\)\n        env:\n          PHAROS_HOME: \$\{\{ github\.workspace \}\}\/\.\.\/pharos\n/);
+  assert.doesNotMatch(ciFor(l.manifest.repos.find((r) => r.name === "khora")), /env:/);
+  const f = full(), m = clone(f.manifest); m.repos.find((r) => r.name === "khora").ci.env = { PHAROS_HOME: "x" };
+  assert.ok(checkNexus({ ...f, manifest: m }).some((p) => /khora: ci.env hands the gate folders of other repos/.test(p)));
+});
