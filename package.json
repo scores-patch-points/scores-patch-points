@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test nexus/nexus.test.mjs nexus/kits.test.mjs nexus/ci.test.mjs && node nexus/check-nexus.mjs",
+    "test": "node --test nexus/nexus.test.mjs nexus/kits.test.mjs nexus/ci.test.mjs nexus/independence.test.mjs && node nexus/check-nexus.mjs",
     "map": "node nexus/gen-map.mjs --write",
     "check:live": "node nexus/check-nexus.mjs --live",
     "kits": "node nexus/gen-kits.mjs --write",
