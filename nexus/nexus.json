@@ -204,27 +204,22 @@
    "level": "L1",
    "summary": "Differentiate: the perceiver, ground-producer",
    "doors": [
-    "native/reading.js readDocument",
-    "native/the-fold/read-process.mjs readToWeft"
+    "spine/perceive.mjs perceive"
    ],
    "gate": {
     "cmd": "npm test",
     "why": null
    },
-   "siblings": [
-    "pharos",
-    "janus"
-   ],
+   "siblings": [],
    "placement": "map",
    "kit": "block",
    "ci": {
     "workflow": "managed",
     "gate": true,
-    "gateWhy": null,
-    "checkouts": [
-     "Zenodotus",
-     "Panini"
-    ]
+    "gateWhy": null
+   },
+   "independence": {
+    "ratchet": false
    }
   },
   {
@@ -234,16 +229,19 @@
    "summary": "Relate: the reasoner, the mark",
    "doors": [],
    "gate": {
-    "cmd": null,
-    "why": "package.json has no scripts"
+    "cmd": "npm test",
+    "why": null
    },
    "siblings": [],
    "placement": "map",
    "kit": "managed",
    "ci": {
     "workflow": "managed",
-    "gate": false,
-    "gateWhy": "package.json has no scripts"
+    "gate": true,
+    "gateWhy": null
+   },
+   "independence": {
+    "ratchet": false
    }
   },
   {
@@ -259,30 +257,17 @@
     "cmd": "npm test",
     "why": null
    },
-   "siblings": [
-    "khora",
-    "janus",
-    "Zenodotus",
-    "heimdall",
-    "pharos"
-   ],
+   "siblings": [],
    "placement": "map",
    "ci": {
     "workflow": "managed",
     "gate": true,
-    "gateWhy": null,
-    "checkouts": [
-     "pharos",
-     "Zenodotus"
-    ],
-    "setup": [
-     {
-      "name": "the reader priors, from the hash-pinned Zenodotus release",
-      "run": "node ../Zenodotus/scripts/fetch-priors.mjs"
-     }
-    ]
+    "gateWhy": null
    },
-   "kit": "block"
+   "kit": "block",
+   "independence": {
+    "ratchet": false
+   }
   },
   {
    "name": "pharos",
@@ -303,6 +288,9 @@
     "workflow": "managed",
     "gate": true,
     "gateWhy": null
+   },
+   "independence": {
+    "ratchet": true
    }
   },
   {
@@ -324,6 +312,9 @@
     "workflow": "managed",
     "gate": false,
     "gateWhy": "not verified in a clean checkout"
+   },
+   "independence": {
+    "ratchet": true
    }
   },
   {
@@ -343,6 +334,9 @@
     "workflow": "managed",
     "gate": false,
     "gateWhy": "not verified in a clean checkout"
+   },
+   "independence": {
+    "ratchet": true
    }
   },
   {
@@ -362,6 +356,9 @@
     "workflow": "managed",
     "gate": false,
     "gateWhy": "not verified in a clean checkout"
+   },
+   "independence": {
+    "ratchet": true
    }
   },
   {
@@ -381,6 +378,9 @@
     "workflow": "managed",
     "gate": false,
     "gateWhy": "not verified in a clean checkout"
+   },
+   "independence": {
+    "ratchet": false
    }
   },
   {
@@ -413,6 +413,12 @@
       "run": "node scripts/fetch-priors.mjs"
      }
     ]
+   },
+   "independence": {
+    "ratchet": true,
+    "skip": [
+     "^\\d\\d-"
+    ]
    }
   },
   {
@@ -425,16 +431,16 @@
     "cmd": "node --test reader/tests/reading-baseline.test.mjs",
     "why": null
    },
-   "siblings": [
-    "janus",
-    "Zenodotus"
-   ],
+   "siblings": [],
    "placement": "proposed",
    "kit": "managed",
    "ci": {
     "workflow": "managed",
     "gate": true,
     "gateWhy": null
+   },
+   "independence": {
+    "ratchet": false
    }
   },
   {
@@ -454,6 +460,12 @@
     "workflow": "managed",
     "gate": false,
     "gateWhy": "not verified in a clean checkout"
+   },
+   "independence": {
+    "ratchet": true,
+    "also": [
+     "Foldbase"
+    ]
    }
   },
   {
@@ -473,6 +485,9 @@
     "workflow": "managed",
     "gate": false,
     "gateWhy": "not verified in a clean checkout"
+   },
+   "independence": {
+    "ratchet": false
    }
   },
   {
@@ -492,6 +507,9 @@
     "workflow": "managed",
     "gate": false,
     "gateWhy": "not verified in a clean checkout"
+   },
+   "independence": {
+    "ratchet": false
    }
   },
   {
@@ -511,6 +529,9 @@
     "workflow": "managed",
     "gate": false,
     "gateWhy": "not verified in a clean checkout"
+   },
+   "independence": {
+    "ratchet": true
    }
   },
   {
@@ -530,6 +551,9 @@
     "workflow": "managed",
     "gate": false,
     "gateWhy": "not verified in a clean checkout"
+   },
+   "independence": {
+    "ratchet": true
    }
   },
   {
@@ -553,6 +577,9 @@
     "workflow": "managed",
     "gate": false,
     "gateWhy": "its test skips itself without a khora checkout, which CI does not provide yet"
+   },
+   "independence": {
+    "ratchet": true
    }
   },
   {
@@ -574,6 +601,9 @@
     "workflow": "managed",
     "gate": true,
     "gateWhy": null
+   },
+   "independence": {
+    "ratchet": false
    }
   },
   {
@@ -598,6 +628,9 @@
     "workflow": "managed",
     "gate": false,
     "gateWhy": "the tests need ffmpeg and the pharos repo beside this one, so CI runs only the portable subset; the full gate (16 tests) is run locally"
+   },
+   "independence": {
+    "ratchet": false
    }
   },
   {
@@ -620,6 +653,9 @@
     "workflow": "managed",
     "gate": true,
     "gateWhy": null
+   },
+   "independence": {
+    "ratchet": true
    }
   },
   {
@@ -634,7 +670,10 @@
     "why": "archive: records, not code to run"
    },
    "siblings": [],
-   "placement": "map"
+   "placement": "map",
+   "independence": {
+    "ratchet": true
+   }
   },
   {
    "name": "khora-archive",
@@ -648,7 +687,10 @@
     "why": "archive: read-only"
    },
    "siblings": [],
-   "placement": "map"
+   "placement": "map",
+   "independence": {
+    "ratchet": true
+   }
   },
   {
    "name": "khora-polyglot-session-2026-10-05",
@@ -662,7 +704,10 @@
     "why": "archive: read-only"
    },
    "siblings": [],
-   "placement": "map"
+   "placement": "map",
+   "independence": {
+    "ratchet": true
+   }
   },
   {
    "name": "eo-teachings",
@@ -676,12 +721,24 @@
     "why": "archive: read-only"
    },
    "siblings": [],
-   "placement": "map"
+   "placement": "map",
+   "independence": {
+    "ratchet": true
+   }
   }
  ],
  "updated": "2026-11-18",
  "accounts": {
   "scores-patch-points": "THE NEXUS",
   "clovenbradshaw-ctrl": "ITERATION"
- }
+ },
+ "ordinary_names": [
+  "archive"
+ ],
+ "unmapped_public": [
+  "Foldbase",
+  "archiveo",
+  "dafthunk",
+  "foldbase-site"
+ ]
 }
