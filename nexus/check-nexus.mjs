@@ -133,7 +133,8 @@ if (process.argv[1] && import.meta.url === new URL(`file://${path.resolve(proces
   let remoteOwn = null;
   if (liveNames) {
     remoteOwn = {};
-    for (const r of load().manifest.repos) if (!r.private) {
+    // an archived repo is read-only, so it can gain no link and take no check: only the live ones are asked (under any of their names)
+    for (const r of load().manifest.repos) if (!r.private && [r.name, ...(r.independence?.also ?? [])].some((n) => liveNames.includes(n))) {
       remoteOwn[r.name] = {};
       for (const [f, at] of [["independence.yml", ".github/workflows/independence.yml"], ["independence-guard.mjs", ".github/independence-guard.mjs"]]) {
         try { remoteOwn[r.name][f] = Buffer.from(execFileSync("gh", ["api", `repos/scores-patch-points/${r.name}/contents/${at}`, "--jq", ".content"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }), "base64").toString("utf8"); } catch { remoteOwn[r.name][f] = null; }
