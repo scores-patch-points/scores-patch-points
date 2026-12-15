@@ -44,6 +44,6 @@ test("a card or a table the template names but the data lacks fails to generate,
 test("the status table shows the truth: a repo with no survey row is '?', a null gate is a typed gap", () => {
   const l = load();
   const t = statusTable(l.manifest, { repos: {} });
-  assert.match(t, /\| `janus` \| \? \| \? \| \? \| typed gap/);
+  assert.match(t, /\| `hyphae` \| \? \| \? \| \? \| typed gap/);
   assert.equal(renderTable({ header: ["a", "b"], sep: "|---|---|", rows: [["1", "2"]] }), "| a | b |\n|---|---|\n| 1 | 2 |");
 });

@@ -1,0 +1,167 @@
+[
+ {
+  "rule": "sibling",
+  "file": "nexus/ci/Zenodotus/nexus.yml",
+  "text": "git clone --depth 1 https://github.com/scores-patch-points/pharos.git \"$GITHUB_WORKSPACE/../pharos\""
+ },
+ {
+  "rule": "url",
+  "file": "nexus/ci/Zenodotus/nexus.yml",
+  "text": "git clone --depth 1 https://github.com/scores-patch-points/pharos.git \"$GITHUB_WORKSPACE/../pharos\""
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/ci/Zenodotus/nexus.yml",
+  "text": "git clone --depth 1 https://github.com/scores-patch-points/Panini.git \"$GITHUB_WORKSPACE/../Panini\""
+ },
+ {
+  "rule": "url",
+  "file": "nexus/ci/Zenodotus/nexus.yml",
+  "text": "git clone --depth 1 https://github.com/scores-patch-points/Panini.git \"$GITHUB_WORKSPACE/../Panini\""
+ },
+ {
+  "rule": "escape",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"a static import of a sibling\": [\"escape\", { \"spine/a.mjs\": 'import { x } from \"../../Zenodotus/native/reading.js\";\\n' }],"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"a static import of a sibling\": [\"escape\", { \"spine/a.mjs\": 'import { x } from \"../../Zenodotus/native/reading.js\";\\n' }],"
+ },
+ {
+  "rule": "escape",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"a dynamic import of a sibling\": [\"sibling\", { \"organs/a.mjs\": 'const J = await import(\"../../janus/native/organs/aliases.mjs\");\\n' }],"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"a dynamic import of a sibling\": [\"sibling\", { \"organs/a.mjs\": 'const J = await import(\"../../janus/native/organs/aliases.mjs\");\\n' }],"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"a default sibling path behind an env var\": [\"sibling\", { \"spine/a.mjs\": HERE + 'const P = process.env.KHORA_PRIORS_DIR ?? path.join(HERE, \"..\", \"..\", \"janus\", \"priors\");\\n' }],"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"new URL out of the repo\": [\"escape\", { \"a.mjs\": 'const u = new URL(\"../pharos/lib/pharos.mjs\", import.meta.url);\\n' }],"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"a sibling joined by name from a root the guard cannot trace\": [\"sibling\", { \"a.mjs\": 'const p = path.join(root, \"janus\", \"priors\");\\n' }],"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"a locator asked for another repo's file\": [\"sibling\", { \"organs/a.mjs\": 'const m = await kernelImport(\"zenodotus\", \"native/reading.js\");\\n' }],"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"a folder under someone's home\": [\"sibling\", { \"a.mjs\": 'const p = \"~/Documents/janus/priors\";\\n' }],"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"a clone instruction in an error message\": [\"url\", { \"a.mjs\": 'const how = \"gh repo clone scores-patch-points/janus ../janus\";\\n' }],"
+ },
+ {
+  "rule": "url",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"a clone instruction in an error message\": [\"url\", { \"a.mjs\": 'const how = \"gh repo clone scores-patch-points/janus ../janus\";\\n' }],"
+ },
+ {
+  "rule": "url",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"a fetch of another repo's file, whatever its name\": [\"url\", { \"a.mjs\": 'await fetch(\"https://raw.githubusercontent.com/scores-patch-points/some-new-repo/main/x.json\");\\n' }],"
+ },
+ {
+  "rule": "url",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"another repo's published page at run time\": [\"url\", { \"a.js\": 'await import(\"https://scores-patch-points.github.io/heimdall/x.js\");\\n' }],"
+ },
+ {
+  "rule": "url",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"another repo's release download\": [\"url\", { \"a.sh\": \"curl -LO https://github.com/clovenbradshaw-ctrl/thing/releases/download/v1/x.tar.gz\\n\" }],"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"a dependency from a folder\": [\"dependency\", { \"package.json\": '{\"dependencies\":{\"pharos\":\"file:../pharos\"}}' }],"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"a holon need outside\": [\"holon\", { \"holon.json\": '{\"needs\":[{\"name\":\"priors\",\"paths\":[\"../janus/priors\"]}]}' }],"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "test(\"fails on a symlink that leaves the repo\", () => assert.deepEqual(rules({ \"a.txt\": \"x\" }, { \"native/priors\": \"../../janus/priors\" }), [\"link\"]));"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"const P = process.env.PHAROS_LIB ? await import(process.env.PHAROS_LIB) : null; // the sibling ../pharos is no default\","
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "'// Where pharos is: PHAROS_REPO or the sibling ../pharos',"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"reader/kernel/b.mjs\": 'import { p } from \"../the-fold/prior-source.mjs\";\\n',"
+ },
+ {
+  "rule": "url",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"scripts/fetch.mjs\": 'const url = \"https://github.com/scores-patch-points/khora/releases/download/v1/x.tar.gz\";\\n',"
+ },
+ {
+  "rule": "url",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"index.html\": '<a href=\"https://github.com/scores-patch-points/janus\">source</a>\\n',"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"README.md\": \"Clone janus beside khora: ../janus and https://github.com/scores-patch-points/janus\\n\","
+ },
+ {
+  "rule": "url",
+  "file": "nexus/independence.test.mjs",
+  "text": "\"README.md\": \"Clone janus beside khora: ../janus and https://github.com/scores-patch-points/janus\\n\","
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "fs.appendFileSync(path.join(dir, \"a.mjs\"), 'import \"../../janus/y.js\";\\n');"
+ },
+ {
+  "rule": "escape",
+  "file": "nexus/independence.test.mjs",
+  "text": "const dir = repo({ \"native/organs/a.mjs\": HERE + 'const P = new URL(\"../../../khora/data/x.txt\", import.meta.url);\\nconst Q = path.join(HERE, \"..\", \"..\", \"..\", \"khora\", \"data\");\\n' });"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "const dir = repo({ \"native/organs/a.mjs\": HERE + 'const P = new URL(\"../../../khora/data/x.txt\", import.meta.url);\\nconst Q = path.join(HERE, \"..\", \"..\", \"..\", \"khora\", \"data\");\\n' });"
+ },
+ {
+  "rule": "escape",
+  "file": "nexus/independence.test.mjs",
+  "text": "assert.ok(rules({ \"native/organs/a.mjs\": 'const P = new URL(\"../../../janus/data/x.txt\", import.meta.url);\\n' }).includes(\"escape\"));"
+ },
+ {
+  "rule": "sibling",
+  "file": "nexus/independence.test.mjs",
+  "text": "assert.ok(rules({ \"native/organs/a.mjs\": 'const P = new URL(\"../../../janus/data/x.txt\", import.meta.url);\\n' }).includes(\"escape\"));"
+ }
+]
