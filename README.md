@@ -451,8 +451,8 @@ Where the nexus stands: a read-only survey of the public repos on 2026-11-18 (`n
 
 | repo | CLAUDE.md | BRIEF | CI | gate named | main protected | door declared |
 |---|---|---|---|---|---|---|
-| `khora` | yes | NO | 3 | `npm test` | NO | 2 |
-| `janus` | yes | NO | 1 | typed gap | NO | typed gap |
+| `khora` | yes | NO | 3 | `npm test` | NO | 1 |
+| `janus` | yes | NO | 1 | `npm test` | NO | typed gap |
 | `penelope` | yes | yes | 1 | `npm test` | NO | 2 |
 | `pharos` | yes | NO | 1 | `npm test` | NO | 1 |
 | `holodeck` | yes | NO | 1 | typed gap | NO | typed gap |

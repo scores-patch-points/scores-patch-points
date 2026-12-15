@@ -10,13 +10,13 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { generate, load } from "./gen-map.mjs";
 import { generateKits, readKits, generateBlocks, readBlocks, blockOf } from "./gen-kits.mjs";
-import { generateCi, readCi } from "./gen-ci.mjs";
+import { generateCi, readCi, generateIndependence, readIndependence } from "./gen-ci.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 const LEVELS = new Set(["L1", "L2-surface", "L2-satellite", "L3", "map"]);
 
-export function checkNexus({ template, cards, manifest, survey, readme, liveNames = null, kits = null, remoteKits = null, ci = null, remoteCi = null, blocks = null, remoteBlocks = null }) {
+export function checkNexus({ template, cards, manifest, survey, readme, liveNames = null, kits = null, remoteKits = null, ci = null, remoteCi = null, blocks = null, remoteBlocks = null, own = null, remoteOwn = null }) {
   const out = [];
   const repos = manifest.repos ?? [], names = repos.map((r) => r.name);
   const dup = names.filter((n, i) => names.indexOf(n) !== i);
@@ -28,6 +28,7 @@ export function checkNexus({ template, cards, manifest, survey, readme, liveName
     if (r.level && !LEVELS.has(r.level)) out.push(`${at}: unknown level "${r.level}"`);
     if (r.ci != null && (r.ci.workflow !== "managed" || typeof r.ci.gate !== "boolean")) out.push(`${at}: "ci" must be { workflow: "managed", gate: true|false, gateWhy }`);
     if (r.ci?.gate && !r.gate?.cmd) out.push(`${at}: ci.gate is true but the manifest names no gate command`);
+    if (r.ci?.checkouts?.length && !r.independence?.ratchet) out.push(`${at}: ci.checkouts clones other repos, so it cannot be independent: remove them or set independence.ratchet (nexus rule 15)`);
     for (const s of r.ci?.checkouts ?? []) { const t = repos.find((x) => x.name === s); if (!t || t.private || t.account !== "scores-patch-points") out.push(`${at}: ci.checkouts names ${s}, which is not a public scores-patch-points repo on the map`); }
     for (const x of r.ci?.setup ?? []) if (!x?.name || !x?.run || x.run.includes("\n")) out.push(`${at}: every ci.setup row needs a name and a one-line run`);
     if (r.kit != null && r.kit !== "managed" && r.kit !== "block") out.push(`${at}: "kit" must be "managed", "block" or absent`);
@@ -68,6 +69,18 @@ export function checkNexus({ template, cards, manifest, survey, readme, liveName
       else if (remoteCi[n] !== want[n]) out.push(`repo ${n}: its .github/workflows/nexus.yml differs from the generated workflow (a hand edit, or the generator moved on)`);
     }
   }
+  if (own) {
+    const want = generateIndependence({ manifest });
+    for (const n of Object.keys(want)) for (const [f, t] of Object.entries(want[n])) if (own[n]?.[f] !== t) out.push(`independence ${n}: nexus/ci/${n}/${f} is ${own[n]?.[f] == null ? "missing" : "out of date"}: run \`npm run ci:gen\``);
+    for (const n of Object.keys(own)) if (!(n in want)) out.push(`independence ${n}: no longer needed`);
+  }
+  if (remoteOwn) {
+    const want = generateIndependence({ manifest });
+    for (const n of Object.keys(remoteOwn)) for (const [f, t] of Object.entries(want[n] ?? {})) {
+      if (remoteOwn[n][f] == null) out.push(`repo ${n}: its independence check (${f}) is not installed`);
+      else if (remoteOwn[n][f] !== t) out.push(`repo ${n}: its installed ${f} differs from the generated one (a hand edit, or the generator moved on)`);
+    }
+  }
   if (remoteKits) {
     const want = generateKits({ template, cards, manifest, survey });
     for (const n of Object.keys(want)) {
@@ -92,9 +105,9 @@ export function checkNexus({ template, cards, manifest, survey, readme, liveName
   return out;
 }
 
-export function checkFiles({ liveNames = null, remoteKits = null, remoteCi = null, remoteBlocks = null } = {}) {
+export function checkFiles({ liveNames = null, remoteKits = null, remoteCi = null, remoteBlocks = null, remoteOwn = null } = {}) {
   const l = load();
-  return checkNexus({ ...l, readme: fs.readFileSync(path.join(ROOT, "README.md"), "utf8"), liveNames, kits: readKits(), remoteKits, ci: readCi(), remoteCi, blocks: readBlocks(), remoteBlocks });
+  return checkNexus({ ...l, readme: fs.readFileSync(path.join(ROOT, "README.md"), "utf8"), liveNames, kits: readKits(), remoteKits, ci: readCi(), remoteCi, blocks: readBlocks(), remoteBlocks, own: readIndependence(), remoteOwn });
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${path.resolve(process.argv[1])}`).href) {
@@ -117,6 +130,16 @@ if (process.argv[1] && import.meta.url === new URL(`file://${path.resolve(proces
       try { remoteCi[r.name] = Buffer.from(execFileSync("gh", ["api", `repos/scores-patch-points/${r.name}/contents/.github/workflows/nexus.yml`, "--jq", ".content"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }), "base64").toString("utf8"); } catch { remoteCi[r.name] = null; }
     }
   }
+  let remoteOwn = null;
+  if (liveNames) {
+    remoteOwn = {};
+    for (const r of load().manifest.repos) if (!r.private) {
+      remoteOwn[r.name] = {};
+      for (const [f, at] of [["independence.yml", ".github/workflows/independence.yml"], ["independence-guard.mjs", ".github/independence-guard.mjs"]]) {
+        try { remoteOwn[r.name][f] = Buffer.from(execFileSync("gh", ["api", `repos/scores-patch-points/${r.name}/contents/${at}`, "--jq", ".content"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }), "base64").toString("utf8"); } catch { remoteOwn[r.name][f] = null; }
+      }
+    }
+  }
   let remoteBlocks = null;
   if (liveNames) {
     remoteBlocks = {};
@@ -124,7 +147,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${path.resolve(proces
       try { remoteBlocks[r.name] = Buffer.from(execFileSync("gh", ["api", `repos/scores-patch-points/${r.name}/contents/CLAUDE.md`, "--jq", ".content"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }), "base64").toString("utf8"); } catch { remoteBlocks[r.name] = null; }
     }
   }
-  const problems = checkFiles({ liveNames, remoteKits, remoteCi, remoteBlocks });
+  const problems = checkFiles({ liveNames, remoteKits, remoteCi, remoteBlocks, remoteOwn });
   if (problems.length) { console.error(`nexus: ${problems.length} problem(s)\n` + problems.map((p) => "  " + p).join("\n")); process.exit(1); }
   console.log("nexus: the map matches its manifest, cards and survey" + (liveNames ? ", and every public repo of the org is on it" : ""));
 }

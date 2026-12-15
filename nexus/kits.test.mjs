@@ -25,9 +25,9 @@ test("every kit says what the repo is and is not, its doors, gate and siblings, 
     assert.ok(t.split("\n").length <= 60, `${n}: a kit nobody reads is no kit`);
   }
 });
-test("a gap is stated as a gap, never invented: janus has no declared gate or door", () => {
-  const t = generateKits().janus;
-  assert.match(t, /TYPED GAP: no door is declared/); assert.match(t, /Gate \(run it before you finish\): TYPED GAP \(package.json has no scripts\)/);
+test("a gap is stated as a gap, never invented: hyphae has no declared gate or door", () => {
+  const t = generateKits().hyphae;
+  assert.match(t, /TYPED GAP: no door is declared/); assert.match(t, /Gate \(run it before you finish\): TYPED GAP \(not verified on 2026-11-18\)/);
 });
 test("a repo that already has a CLAUDE.md, a private repo and an archive get no kit", () => {
   const l = load(), kits = generateKits();
