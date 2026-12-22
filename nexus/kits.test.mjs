@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generateKits, readKits, kitFor, needsKit, rules, MAP_URL, ARCHIVE_URL } from "./gen-kits.mjs";
+import { generateKits, reading, readKits, kitFor, needsKit, rules, MAP_URL, ARCHIVE_URL } from "./gen-kits.mjs";
 import { load } from "./gen-map.mjs";
 import { checkNexus } from "./check-nexus.mjs";
 import fs from "node:fs";
@@ -72,4 +72,8 @@ test("blocks: committed blocks equal generated; inserting keeps the repo's own t
   assert.equal(stripped.replace(/\n+/g, "\n"), own.replace(/\n+/g, "\n"), "removing the block gives back the original text");
   const edited = once.replace("Siblings:", "Siblings (hand edit):");
   assert.equal(blockOf(withBlock(edited, want.khora)), want.khora);
+});
+
+test("every kit and block says where the one reading path is (nexus/reading.md)", () => {
+  for (const [n, t] of Object.entries({ ...generateKits(), ...generateBlocks() })) assert.ok(t.includes(reading()), `${n}: the reading note is missing`);
 });

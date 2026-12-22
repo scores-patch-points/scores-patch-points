@@ -16,6 +16,9 @@ export const ARCHIVE_URL = "https://github.com/scores-patch-points/archive/blob/
 const HISTORY = `What has been tried and what is established: ${ARCHIVE_URL} (private; or \`gh api repos/scores-patch-points/archive/contents/INDEX.md -H "Accept: application/vnd.github.raw"\`). Read it before you design an experiment; put finished or abandoned experiment work there.`;
 export const rules = () => JSON.parse(fs.readFileSync(path.join(HERE, "rules.json"), "utf8")).rules;
 
+// the note every repo carries about the one reading path (nexus/reading.md)
+export const reading = () => fs.readFileSync(path.join(HERE, "reading.md"), "utf8").trimEnd();
+
 // the card body without its heading line (the italic provenance line, e.g. the package and runtime, stays)
 const cardBody = (card) => String(card ?? "").split("\n").filter((l, i) => !(i === 0 && l.startsWith("### "))).join("\n").trim();
 
@@ -50,6 +53,8 @@ export function kitFor(repo, { cards, manifest, survey, ruleList }) {
     `- \`git fetch\`; work from \`origin/${branch}\` and name the commit you read.`,
     `- ${HISTORY}`,
     "",
+    reading(),
+    "",
   ].join("\n");
 }
 
@@ -76,6 +81,8 @@ export function blockFor(repo, { survey, ruleList }) {
     "",
     "Rules in every repo of the nexus:",
     ...ruleList.map((r, i) => `${i + 1}. ${r.rule}`),
+    "",
+    reading(),
     END,
     "",
   ].join("\n");
