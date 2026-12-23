@@ -9,6 +9,10 @@ declares its **boundary** — what it does and, as strictly, what it does **not*
 include. A typed gap beats a guess: if the thing you need is not on this map,
 say so; never invent a repo, an account, or a role.
 
+{{door}}
+
+This section is written once, in `nexus/no-wrong-door.md`. Every repo carries it in the same words: change it there, regenerate (`npm run map && npm run kits && npm run ci:gen`), and reinstall.
+
 ---
 
 ## How the assignments are governed — Ostrom's design principles
@@ -198,8 +202,8 @@ Where the nexus stands: a read-only survey of the public repos on 2026-11-18 (`n
    that did not converge.
 7. **A typed gap beats a guess.** An unknown repo, account, or role is stated as
    a gap — never filled silently.
-8. **No wrong door.** Whichever repo you enter, you can learn the whole from it:
-   read its `CLAUDE.md`, run its gate, follow the map. A missing sibling, prior or
+8. **No wrong door.** Whichever repo you enter, it names the one reader and the one
+   install (the section at the top), and you can learn the whole from it: read its `CLAUDE.md`, run its gate, follow the map. A missing sibling, prior or
    dataset is a typed refusal that says how to get it — never a silent degrade.
 
 *This README is the front door of the commons. It is a holon too: it **does**

@@ -16,6 +16,9 @@ export const ARCHIVE_URL = "https://github.com/scores-patch-points/archive/blob/
 const HISTORY = `What has been tried and what is established: ${ARCHIVE_URL} (private; or \`gh api repos/scores-patch-points/archive/contents/INDEX.md -H "Accept: application/vnd.github.raw"\`). Read it before you design an experiment; put finished or abandoned experiment work there.`;
 export const rules = () => JSON.parse(fs.readFileSync(path.join(HERE, "rules.json"), "utf8")).rules;
 
+// NO WRONG DOOR (nexus/no-wrong-door.md): the two answers every repo gives, in the same words: where the one reader is, and how everything is installed. Here, in every kit and block, and in the READMEs
+export const door = () => fs.readFileSync(path.join(HERE, "no-wrong-door.md"), "utf8").trimEnd();
+
 // the note every repo carries about the one reading path (nexus/reading.md)
 export const reading = () => fs.readFileSync(path.join(HERE, "reading.md"), "utf8").trimEnd();
 
@@ -33,10 +36,10 @@ export function kitFor(repo, { cards, manifest, survey, ruleList }) {
     "",
     `> Generated from the nexus manifest (\`scores-patch-points/nexus\`). Do not edit by hand: change \`nexus/nexus.json\` or \`nexus/cards/${repo.name}.md\` in the map repo and regenerate; the map's tests catch drift.`,
     "",
-    `You are in one repo of the **nexus** (\`scores-patch-points\`): an interconnected body with **no wrong door**. Whichever repo you enter, you can learn the whole from it. The map: ${MAP_URL}.${repo.placement === "proposed" ? " Its place on the map is PROPOSED; the owner has not confirmed it." : ""}`,
+    door(),
     "",
     "## What this repo is",
-    `Level \`${repo.level}\`. Default branch \`${branch}\`.`,
+    `One repo of the **nexus** (\`scores-patch-points\`). Level \`${repo.level}\`. Default branch \`${branch}\`.${repo.placement === "proposed" ? " Its place on the map is PROPOSED; the owner has not confirmed it." : ""}`,
     "",
     body,
     "",
@@ -71,8 +74,10 @@ export function blockFor(repo, { survey, ruleList }) {
   const sibs = repo.siblings?.length ? repo.siblings.map((s) => `\`${s}\``).join(", ") : "none declared";
   return [
     BEGIN,
+    door(),
+    "",
     `## The nexus: where this repo sits`,
-    `You are in one repo of the **nexus** (\`scores-patch-points\`): an interconnected body with **no wrong door**. The map: ${MAP_URL}. This repo: level \`${repo.level}\`, ${repo.summary}. Default branch \`${branch}\`.`,
+    `You are in one repo of the **nexus** (\`scores-patch-points\`). This repo: level \`${repo.level}\`, ${repo.summary}. Default branch \`${branch}\`.`,
     `- Doors:`,
     doors,
     `- Gate (run it before you finish): ${gate}`,

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // nexus/gen-map.mjs — THE MAP IS GENERATED, NOT TYPED TWICE.
 // README.md = nexus/map.template.md with {{card:<repo>}} replaced by nexus/cards/<repo>.md, {{table:<name>}} by the table in nexus/nexus.json,
-// and {{status}} by the self-awareness table computed from nexus/survey.json. nexus/check-nexus.mjs (and its test, run by `npm test`) fails when
+// {{door}} by nexus/no-wrong-door.md, and {{status}} by the self-awareness table computed from nexus/survey.json. nexus/check-nexus.mjs (and its test, run by `npm test`) fails when
 // README.md differs from what this generates, so the map cannot drift from its sources, and when the manifest and the cards disagree.
 //   node nexus/gen-map.mjs            print the map
 //   node nexus/gen-map.mjs --write    write README.md
@@ -30,6 +30,7 @@ export function generate({ template, cards, manifest, survey }) {
   let out = template;
   out = out.replace(/\{\{card:([^}]+)\}\}/g, (_, n) => { if (!(n in cards)) throw new Error(`template names card ${n} but nexus/cards/${n}.md does not exist`); return cards[n]; });
   out = out.replace(/\{\{table:([^}]+)\}\}/g, (_, n) => { if (!manifest.tables?.[n]) throw new Error(`template names table ${n} but nexus.json has none`); return renderTable(manifest.tables[n]); });
+  out = out.replace(/\{\{door\}\}/g, () => read("no-wrong-door.md").trimEnd());
   out = out.replace(/\{\{status\}\}/g, () => statusTable(manifest, survey));
   return out;
 }
