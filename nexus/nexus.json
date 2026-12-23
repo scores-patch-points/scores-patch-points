@@ -27,7 +27,12 @@
    "sep": "|---|---|---|",
    "rows": [
     [
-     "a change to reading / perception / ground",
+     "a change to how language is read",
+     "**Panini**",
+     "Panini is the one reader"
+    ],
+    [
+     "a change to perception / ground",
      "**khora**",
      "khora Differentiates"
     ],
@@ -109,7 +114,7 @@
     [
      "a rendering of what a read returned",
      "**scholia**",
-     "scholia renders a khora read; it reads through khora"
+     "scholia renders a read; Panini reads"
     ],
     [
      "the system's hash-chained mind (`mind.eot`) or its core",
@@ -431,7 +436,9 @@
    "account": "scores-patch-points",
    "level": "L2-satellite",
    "summary": "the reader: grammar tables and parsing",
-   "doors": [],
+   "doors": [
+    "reader/reading.js readDocument"
+   ],
    "gate": {
     "cmd": "node --test reader/tests/reading-baseline.test.mjs",
     "why": null

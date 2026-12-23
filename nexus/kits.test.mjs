@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generateKits, reading, readKits, kitFor, needsKit, rules, MAP_URL, ARCHIVE_URL } from "./gen-kits.mjs";
+import { generateKits, door, reading, readKits, kitFor, needsKit, rules, MAP_URL, ARCHIVE_URL } from "./gen-kits.mjs";
 import { load } from "./gen-map.mjs";
 import { checkNexus } from "./check-nexus.mjs";
 import fs from "node:fs";
@@ -76,4 +76,9 @@ test("blocks: committed blocks equal generated; inserting keeps the repo's own t
 
 test("every kit and block says where the one reading path is (nexus/reading.md)", () => {
   for (const [n, t] of Object.entries({ ...generateKits(), ...generateBlocks() })) assert.ok(t.includes(reading()), `${n}: the reading note is missing`);
+});
+test("no wrong door: the map, every kit and every block name the one reader and the one install, in the same words and before anything else", () => {
+  assert.match(door(), /`readDocument` in `reader\/reading\.js`/); assert.match(door(), /scores-patch-points\/elinor/);
+  const all = { ...generateKits(), ...generateBlocks(), README: fs.readFileSync(path.join(ROOT, "README.md"), "utf8") };
+  for (const [n, t] of Object.entries(all)) { assert.equal(t.split(door()).length, 2, `${n}: carries the section once`); assert.equal(t.match(/^## .*/m)[0], "## No wrong door", `${n}: it comes first`); }
 });
