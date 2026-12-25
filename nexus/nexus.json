@@ -204,7 +204,8 @@
    "level": "L1",
    "summary": "Differentiate: the perceiver, ground-producer",
    "doors": [
-    "spine/perceive.mjs perceive"
+    "spine/perceive.mjs perceive",
+    "spine/hear.mjs hear"
    ],
    "gate": {
     "cmd": "npm test",
