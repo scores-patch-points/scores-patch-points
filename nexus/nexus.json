@@ -27,7 +27,17 @@
    "sep": "|---|---|---|",
    "rows": [
     [
-     "a change to reading / perception / ground",
+     "installing, starting or talking with Elinor; which versions of her parts belong together",
+     "**elinor** (the hub, private)",
+     "the hub makes the instance; no part runs alone as her"
+    ],
+    [
+     "a change to how language is read",
+     "**Panini**",
+     "Panini is the one reader"
+    ],
+    [
+     "a change to perception / ground",
      "**khora**",
      "khora Differentiates"
     ],
@@ -37,8 +47,13 @@
      "janus Relates"
     ],
     [
+     "the dictionary (the hyperlexicon, with Wiktionary)",
+     "**janus** (`native/organs/hyperlexicon/door.mjs`)",
+     "janus serves it; the hub starts it, never by hand"
+    ],
+    [
      "an artifact generator, the mouth, the record",
-     "**penelope** (enter via `POST /api/weave`)",
+     "**penelope**",
      "penelope Generates"
     ],
     [
@@ -55,6 +70,11 @@
      "a corpus text / source set",
      "**Zenodotus**",
      "the corpus is source, not reader"
+    ],
+    [
+     "a skill she uses in a chat (story, meaning, coding, acting on web pages)",
+     "**tekne** (private)",
+     "tekne holds the skill modules"
     ],
     [
      "an optics / OCR / document-image rule",
@@ -109,7 +129,7 @@
     [
      "a rendering of what a read returned",
      "**scholia**",
-     "scholia renders a khora read; it reads through khora"
+     "scholia renders a read; Panini reads"
     ],
     [
      "the system's hash-chained mind (`mind.eot`) or its core",
@@ -131,8 +151,8 @@
    "sep": "|---|---|",
    "rows": [
     [
-     "the whole system, in one breath",
-     "`khora/KHORA.md`"
+     "Elinor whole: how to get, start and talk with her",
+     "`elinor/README.md` (the hub, private)"
     ],
     [
      "the law / constitution",
@@ -148,7 +168,7 @@
     ],
     [
      "standing reading rules (surface side)",
-     "`khora/content-rules.json` — served at `GET /content-rules`"
+     "TYPED GAP: was `khora/content-rules.json`, not on khora main (2026-12-25)"
     ],
     [
      "the agent policy (swarm protocol)",
@@ -164,7 +184,7 @@
     ],
     [
      "derived rules for surface material",
-     "`khora/heimdall-derived-rules.json`"
+     "TYPED GAP: was `khora/heimdall-derived-rules.json`, not on khora main (2026-12-25)"
     ],
     [
      "how the repos relate (vendoring direction)",
@@ -172,19 +192,19 @@
     ],
     [
      "the doors / ports",
-     "`khora/docs/PORTS.md`"
+     "`elinor/instance.config.json` (`door`: the dictionary, http://127.0.0.1:11460); `elinor/chat.mjs` (the chat, http://127.0.0.1:8795)"
     ],
     [
      "the generation inventory",
-     "`penelope/organs/GENERATION-INVENTORY.md`"
+     "TYPED GAP: was `penelope/organs/GENERATION-INVENTORY.md`, not on penelope main (2026-12-25)"
     ],
     [
      "how a session learns the rules at its start",
-     "`penelope/BRIEF.md` (generated), delivered by `penelope/gym/session-brief-hook.sh`"
+     "TYPED GAP: was `penelope/BRIEF.md` and `penelope/gym/session-brief-hook.sh`, not on penelope main (2026-12-25)"
     ],
     [
      "what a repo claims, with its split label, stamp and pinned measure",
-     "`penelope/experiments/zero-overlap/LEDGER.md`, `measures.jsonl`"
+     "TYPED GAP: was `penelope/experiments/zero-overlap/LEDGER.md`, `measures.jsonl`, not on penelope main (2026-12-25)"
     ],
     [
      "the nexus manifest and its survey",
@@ -250,10 +270,7 @@
    "account": "scores-patch-points",
    "level": "L1",
    "summary": "Generate: the keeper, the record, the mouth",
-   "doors": [
-    "POST /api/weave",
-    "BRIEF.md (session brief)"
-   ],
+   "doors": [],
    "gate": {
     "cmd": "npm test",
     "why": null
@@ -432,7 +449,9 @@
    "account": "scores-patch-points",
    "level": "L2-satellite",
    "summary": "the reader: grammar tables and parsing",
-   "doors": [],
+   "doors": [
+    "reader/reading.js readDocument"
+   ],
    "gate": {
     "cmd": "node --test reader/tests/reading-baseline.test.mjs",
     "why": null

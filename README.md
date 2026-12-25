@@ -9,6 +9,18 @@ declares its **boundary** — what it does and, as strictly, what it does **not*
 include. A typed gap beats a guess: if the thing you need is not on this map,
 say so; never invent a repo, an account, or a role.
 
+## Elinor: the one way in
+
+No repo holds Elinor. She is the instance the hub makes: `scores-patch-points/elinor` (private: ask for access).
+
+- **To get, start or talk with her:** the hub. Follow its README: `./install.sh`, then `node start.mjs`, `node chat.mjs`. Whole or not at all. Do not put the parts together by hand, and do not start a part alone as her.
+- **To read a text:** the one reader, `readDocument` in `reader/reading.js` of [Panini](https://github.com/scores-patch-points/Panini). No dictionary, no read.
+- **To add work:** "Where to put what" below says which repo. Parts never call each other: they write to the instance's one log, Pharos.
+
+Her parts, at the commits the hub's `published.json` names: pharos (the one log), Zenodotus (the library), Panini (the one reader), khora, janus, penelope, and tekne (private: the skill modules). The dictionary (the hyperlexicon, with Wiktionary) is served by janus's door, which the hub starts. A reader, a chat, an installer or a dictionary door found anywhere else is not hers.
+
+The hub and tekne have no card below yet: a typed gap, the owner's to place.
+
 ---
 
 ## How the assignments are governed — Ostrom's design principles
@@ -95,18 +107,14 @@ ground. Each is a holon that owns one mode and **not** the other two.
 ### khora — Differentiate · the perceiver · ground-producer
 *pkg `eoreader7` · formerly EOReader 7 · `scores-patch-points/khora`*
 
-- **Does:** reading, perception, measurement, ground; the native kernel and the
-  organs; finds and snips a thing by its **byte address** in the field, never by
-  a pattern; the reason-gate (a turn is classified before any draw); the doorways
-  (proxy / TUI / browser surfaces); serves the surface-side rules at
-  `GET /content-rules`; owns the reading corpus, the fleet integration, and the
-  AntiStrauss choke point.
-- **Doesn't include:** artifact generation (that is penelope); reasoning to a
-  conclusion (that is janus — and the reason-gate *forbids* the model reasoning);
-  the reading/research UI (that is holodeck).
-- **Finds at:** `KHORA.md` (the re-claim: the triad, the discipline, what was
-  stripped); `content-rules.json`; `heimdall-derived-rules.json`;
-  `docs/PORTS.md` (the doors).
+- **Does:** perception: perceives each saying it is handed and writes it to the
+  shared log (`perceive` in `spine/perceive.mjs`); hears music with senses of
+  its own (`hear` in `spine/hear.mjs`, `senses/`).
+- **Doesn't include:** the reader (that is Panini: khora holds no reader of
+  words; `native/`, the proxy and the installer its README still describes are
+  not on main); artifact generation (that is penelope); reasoning to a
+  conclusion (that is janus); the reading/research UI (that is holodeck).
+- **Finds at:** `README.md`; `spine/`; `senses/`.
 
 ### janus — Relate · the logos · the mark
 *pkg `janus` · extracted from khora 2026-10-04 · `scores-patch-points/janus`*
@@ -122,15 +130,13 @@ ground. Each is a holon that owns one mode and **not** the other two.
 ### penelope — Generate · the keeper · the record · the mouth
 *pkg `penelope` · `scores-patch-points/penelope`*
 
-- **Does:** the autonomous app pipeline (a plain-words intent → **remember**
-  (library) → **derive** (box) → **get** (hunt) → the local **mouth** only for
-  irreducible residue); artifact generation through the artifact-neutral API
-  (`POST /api/weave`, an `intent` or an `artifact`); keeps the record; holds the
-  mouth and the judgment; runs code and prose pipelines over one shared engine.
-- **Doesn't include:** reading source ground (khora); reasoning (janus); the
-  reading surface (holodeck). The mouth is never the first resort.
-- **Finds at:** `README.md`; `SYSTEM-MAP.md`; `LOOMS.md`; `TAPESTRY.md`;
-  `organs/GENERATION-INVENTORY.md`; `ladder/` (the no-model boundary).
+- **Does:** keeps the record; holds the mouth and the judgment (`organs/`,
+  `spine/`). An Elinor instance enters by her `organs/`, on its one log. The app
+  pipeline and the `POST /api/weave` servers her README still describes are not
+  on main.
+- **Doesn't include:** reading (Panini) or perceiving (khora); reasoning (janus);
+  the reading surface (holodeck). The mouth is never the first resort.
+- **Finds at:** `README.md`; `organs/`; `spine/`.
 
 ### pharos — the shared log · the medium of the spine  *(⚑ placement proposed 2026-11-18, owner to confirm)*
 *`scores-patch-points/pharos` · Node 20+, built-ins only, zero dependencies*
@@ -222,19 +228,20 @@ another holon's job; if you need it done, assign it in the owning holon.
   categories from the corpus-sources doc, plus children's books (`18-`); fetch
   scripts for every API-accessible source; 2,100+ documents, each ≥ 600 words
   (one deliberate exception); holds derived priors.
-- **Doesn't include:** the reading machinery (Panini and khora read; the corpus is
-  source, not reader); the surface that displays it.
+- **Doesn't include:** the reading machinery (Panini reads; the corpus is source,
+  not reader); the surface that displays it.
 - **Finds at:** `README.md`; `SOURCES.md`; `POLICIES.md`; `derived-priors/`.
 
 ### Panini — the reader
 *`scores-patch-points/Panini`*
 
-- **Does:** reads natural language: the parsers, the grammar loader, the role
-  labels and clauses (`reader/`), and the grammar tables learned from treebanks
-  (`tables/`). Releases only data whose licence allows commercial use.
-- **Doesn't include:** the texts (Zenodotus holds them); the chat; the log
-  (pharos). Not here yet: the front door, referent tracking, the holograph tree
-  and claim cutting (still in Zenodotus `native/`).
+- **Does:** reads natural language, and is the only reader: the front door
+  (`readDocument` in `reader/reading.js`), the parsers, the grammar loader, the
+  role labels and clauses (`reader/`), and the grammar tables learned from
+  treebanks (`tables/`).
+- **Doesn't include:** the texts (Zenodotus holds them); the chat (the hub,
+  `scores-patch-points/elinor`); the log (pharos). Still in Zenodotus `native/`:
+  the holograph tree (`adapters/text/text-mereology.mjs`).
 - **Finds at:** `README.md`; `HOW-WE-READ.md`; `MOVE-PLAN.md`; `reader/`;
   `tables/`.
 
@@ -303,12 +310,13 @@ another holon's job; if you need it done, assign it in the owning holon.
 ### scholia — shows a machine reading · the margin notes  *(⚑ placement proposed 2026-11-18, owner to confirm)*
 *`scores-patch-points/scholia`*
 
-- **Does:** renders one khora read (`readToWeft`) as one static HTML page: every word
+- **Does:** renders one read (`readToWeft`) as one static HTML page: every word
   tinted by class, names, pronoun bindings (confident or contested), prepositional
   phrases, each sentence as a dependency tree and a clause nest, every top-level field
   of the entry raw. A read appends to no log; nothing is written but the HTML.
-- **Doesn't include:** reading (it reads through khora, English only for now; point it
-  at a checkout with `--khora ../khora` or `KHORA_DIR`) or judging the read.
+- **Doesn't include:** reading (Panini reads) or judging the read. Its build looks
+  for the reader in a khora checkout (`--khora ../khora` or `KHORA_DIR`); khora
+  main holds no reader now.
 - **Finds at:** `README.md`; `build.mjs`; test `KHORA_DIR=../khora npm test` (skips when
   no khora checkout is found).
 
@@ -392,12 +400,16 @@ Before any push, check which account your credentials act as (`gh auth status`, 
 
 | When you have… | Put it in… | Because its boundary includes it |
 |---|---|---|
-| a change to reading / perception / ground | **khora** | khora Differentiates |
+| installing, starting or talking with Elinor; which versions of her parts belong together | **elinor** (the hub, private) | the hub makes the instance; no part runs alone as her |
+| a change to how language is read | **Panini** | Panini is the one reader |
+| a change to perception / ground | **khora** | khora Differentiates |
 | a rule for what follows from the record | **janus** | janus Relates |
-| an artifact generator, the mouth, the record | **penelope** (enter via `POST /api/weave`) | penelope Generates |
+| the dictionary (the hyperlexicon, with Wiktionary) | **janus** (`native/organs/hyperlexicon/door.mjs`) | janus serves it; the hub starts it, never by hand |
+| an artifact generator, the mouth, the record | **penelope** | penelope Generates |
 | a change to the reading/research surface | **holodeck** | the surface is the consumer |
 | a change to the chat app | **the-fold**, then re-vendor into holodeck | the app is the source |
 | a corpus text / source set | **Zenodotus** | the corpus is source, not reader |
+| a skill she uses in a chat (story, meaning, coding, acting on web pages) | **tekne** (private) | tekne holds the skill modules |
 | an optics / OCR / document-image rule | **Alhazen** | the optics pipeline |
 | the event / data layer | **eodb** | the backend-free event layer |
 | sealed-writing / extension work | **hyphae** | seal what you write |
@@ -408,7 +420,7 @@ Before any push, check which account your credentials act as (`gh auth status`, 
 | a public release | **scores-patch-points** | the formal account |
 | in-progress / experimental / iterating work | **clovenbradshaw-ctrl** | the iteration account |
 | the one shared log, its install doors or its rules | **pharos** | pharos is the medium the three share |
-| a rendering of what a read returned | **scholia** | scholia renders a khora read; it reads through khora |
+| a rendering of what a read returned | **scholia** | scholia renders a read; Panini reads |
 | the system's hash-chained mind (`mind.eot`) or its core | **mnemosyne** | mnemosyne is the one binary log of conclusions |
 | the map, the nexus manifest, or a repo's self-description | **scores-patch-points** | the map is generated from the manifest |
 
@@ -416,20 +428,20 @@ Before any push, check which account your credentials act as (`gh auth status`, 
 
 | You need… | Read… |
 |---|---|
-| the whole system, in one breath | `khora/KHORA.md` |
+| Elinor whole: how to get, start and talk with her | `elinor/README.md` (the hub, private) |
 | the law / constitution | `holodeck/docs/FOLD-CONSTITUTION.md` |
 | the framework and the ethos | `holodeck/docs/HOLODECK-FRAMEWORK.md`, `CONSTITUTIVE-ETHOS-SPEC.md` |
 | standing reading rules (agent side) | `~/.config/opencode/content-rules.md` |
-| standing reading rules (surface side) | `khora/content-rules.json` — served at `GET /content-rules` |
+| standing reading rules (surface side) | TYPED GAP: was `khora/content-rules.json`, not on khora main (2026-12-25) |
 | the agent policy (swarm protocol) | `~/.config/opencode/AGENTS.md` |
 | facts about the operator and their world | `~/.config/opencode/user-memory.md` ↔ `holodeck/user-memory.json` |
 | what the system may read on demand, and the prompts attached to an ask | `~/.config/opencode/user-refs.md`, `~/.config/opencode/system-prompts.json` (agent side; written from the Remember window, injected only when an ask bears on them — **no surface mirror yet**) |
-| derived rules for surface material | `khora/heimdall-derived-rules.json` |
+| derived rules for surface material | TYPED GAP: was `khora/heimdall-derived-rules.json`, not on khora main (2026-12-25) |
 | how the repos relate (vendoring direction) | `holodeck/VENDORING.md` |
-| the doors / ports | `khora/docs/PORTS.md` |
-| the generation inventory | `penelope/organs/GENERATION-INVENTORY.md` |
-| how a session learns the rules at its start | `penelope/BRIEF.md` (generated), delivered by `penelope/gym/session-brief-hook.sh` |
-| what a repo claims, with its split label, stamp and pinned measure | `penelope/experiments/zero-overlap/LEDGER.md`, `measures.jsonl` |
+| the doors / ports | `elinor/instance.config.json` (`door`: the dictionary, http://127.0.0.1:11460); `elinor/chat.mjs` (the chat, http://127.0.0.1:8795) |
+| the generation inventory | TYPED GAP: was `penelope/organs/GENERATION-INVENTORY.md`, not on penelope main (2026-12-25) |
+| how a session learns the rules at its start | TYPED GAP: was `penelope/BRIEF.md` and `penelope/gym/session-brief-hook.sh`, not on penelope main (2026-12-25) |
+| what a repo claims, with its split label, stamp and pinned measure | TYPED GAP: was `penelope/experiments/zero-overlap/LEDGER.md`, `measures.jsonl`, not on penelope main (2026-12-25) |
 | the nexus manifest and its survey | `scores-patch-points/nexus/nexus.json`, `nexus/survey.json` |
 | the shared log and its install doors | `pharos/README.md` |
 
@@ -453,14 +465,14 @@ Where the nexus stands: a read-only survey of the public repos on 2026-11-18 (`n
 |---|---|---|---|---|---|---|
 | `khora` | yes | NO | 3 | `npm test` | NO | 2 |
 | `janus` | yes | NO | 1 | `npm test` | NO | typed gap |
-| `penelope` | yes | yes | 1 | `npm test` | NO | 2 |
+| `penelope` | yes | yes | 1 | `npm test` | NO | typed gap |
 | `pharos` | yes | NO | 1 | `npm test` | NO | 1 |
 | `holodeck` | yes | NO | 1 | typed gap | NO | typed gap |
 | `the-fold` | yes | NO | 4 | `npm test` | NO | typed gap |
 | `heimdall` | yes | NO | 2 | `npm test` | NO | typed gap |
 | `Alhazen` | yes | NO | 1 | typed gap | NO | typed gap |
 | `Zenodotus` | yes | NO | 2 | `node --test native/tests/reading-baseline.test.mjs native/tests/link-writer-gap.test.mjs` | NO | typed gap |
-| `Panini` | NO | NO | 0 | `node --test reader/tests/reading-baseline.test.mjs` | NO | typed gap |
+| `Panini` | NO | NO | 0 | `node --test reader/tests/reading-baseline.test.mjs` | NO | 1 |
 | `eodb` | yes | NO | 2 | typed gap | NO | typed gap |
 | `hyphae` | yes | NO | 4 | typed gap | NO | typed gap |
 | `holodeck-proxy` | yes | NO | 1 | typed gap | NO | typed gap |
@@ -494,7 +506,8 @@ Where the nexus stands: a read-only survey of the public repos on 2026-11-18 (`n
 7. **A typed gap beats a guess.** An unknown repo, account, or role is stated as
    a gap — never filled silently.
 8. **No wrong door.** Whichever repo you enter, you can learn the whole from it:
-   read its `CLAUDE.md`, run its gate, follow the map. A missing sibling, prior or
+   read its `CLAUDE.md`, run its gate, follow the map. To Elinor there is one way
+   in, the hub (the section at the top). A missing sibling, prior or
    dataset is a typed refusal that says how to get it — never a silent degrade.
 
 *This README is the front door of the commons. It is a holon too: it **does**

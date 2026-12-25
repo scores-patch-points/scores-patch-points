@@ -9,6 +9,18 @@ declares its **boundary** — what it does and, as strictly, what it does **not*
 include. A typed gap beats a guess: if the thing you need is not on this map,
 say so; never invent a repo, an account, or a role.
 
+## Elinor: the one way in
+
+No repo holds Elinor. She is the instance the hub makes: `scores-patch-points/elinor` (private: ask for access).
+
+- **To get, start or talk with her:** the hub. Follow its README: `./install.sh`, then `node start.mjs`, `node chat.mjs`. Whole or not at all. Do not put the parts together by hand, and do not start a part alone as her.
+- **To read a text:** the one reader, `readDocument` in `reader/reading.js` of [Panini](https://github.com/scores-patch-points/Panini). No dictionary, no read.
+- **To add work:** "Where to put what" below says which repo. Parts never call each other: they write to the instance's one log, Pharos.
+
+Her parts, at the commits the hub's `published.json` names: pharos (the one log), Zenodotus (the library), Panini (the one reader), khora, janus, penelope, and tekne (private: the skill modules). The dictionary (the hyperlexicon, with Wiktionary) is served by janus's door, which the hub starts. A reader, a chat, an installer or a dictionary door found anywhere else is not hers.
+
+The hub and tekne have no card below yet: a typed gap, the owner's to place.
+
 ---
 
 ## How the assignments are governed — Ostrom's design principles
@@ -199,7 +211,8 @@ Where the nexus stands: a read-only survey of the public repos on 2026-11-18 (`n
 7. **A typed gap beats a guess.** An unknown repo, account, or role is stated as
    a gap — never filled silently.
 8. **No wrong door.** Whichever repo you enter, you can learn the whole from it:
-   read its `CLAUDE.md`, run its gate, follow the map. A missing sibling, prior or
+   read its `CLAUDE.md`, run its gate, follow the map. To Elinor there is one way
+   in, the hub (the section at the top). A missing sibling, prior or
    dataset is a typed refusal that says how to get it — never a silent degrade.
 
 *This README is the front door of the commons. It is a holon too: it **does**
