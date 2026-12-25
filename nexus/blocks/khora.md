@@ -3,6 +3,7 @@
 You are in one repo of the **nexus** (`scores-patch-points`): an interconnected body with **no wrong door**. The map: https://github.com/scores-patch-points/scores-patch-points. This repo: level `L1`, Differentiate: the perceiver, ground-producer. Default branch `main`.
 - Doors:
   - `spine/perceive.mjs perceive`
+  - `spine/hear.mjs hear`
 - Gate (run it before you finish): `npm test`
 - Siblings: none declared (never reached into: rule 15)
 - What has been tried and what is established: https://github.com/scores-patch-points/archive/blob/main/INDEX.md (private; or `gh api repos/scores-patch-points/archive/contents/INDEX.md -H "Accept: application/vnd.github.raw"`). Read it before you design an experiment; put finished or abandoned experiment work there.
