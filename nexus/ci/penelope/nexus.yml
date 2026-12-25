@@ -13,7 +13,7 @@ jobs:
           node-version: 22
       - name: the nexus block in CLAUDE.md is the generated block
         run: |
-          sed -n '/<!-- nexus:begin/,/<!-- nexus:end -->/p' CLAUDE.md | sha256sum | grep -q '^835bfac1fe77d923b048e674fdac565a0d77b3136db176f284e7cc2864cf3505 '
+          sed -n '/<!-- nexus:begin/,/<!-- nexus:end -->/p' CLAUDE.md | sha256sum | grep -q '^09b42d1bfbc7b046cf285dca6a1294f2f76c92aa5f22f7167b3b2de023dbaff4 '
       - name: language is read by the reader, not a pattern (nexus rule 8, the text-regex ratchet)
         run: |
           if [ -f gym/text-regex-baseline.jsonl ] || [ -f text-regex-baseline.jsonl ]; then

@@ -1,15 +1,11 @@
 ### khora — Differentiate · the perceiver · ground-producer
 *pkg `eoreader7` · formerly EOReader 7 · `scores-patch-points/khora`*
 
-- **Does:** reading, perception, measurement, ground; the native kernel and the
-  organs; finds and snips a thing by its **byte address** in the field, never by
-  a pattern; the reason-gate (a turn is classified before any draw); the doorways
-  (proxy / TUI / browser surfaces); serves the surface-side rules at
-  `GET /content-rules`; owns the reading corpus, the fleet integration, and the
-  AntiStrauss choke point.
-- **Doesn't include:** artifact generation (that is penelope); reasoning to a
-  conclusion (that is janus — and the reason-gate *forbids* the model reasoning);
-  the reading/research UI (that is holodeck).
-- **Finds at:** `KHORA.md` (the re-claim: the triad, the discipline, what was
-  stripped); `content-rules.json`; `heimdall-derived-rules.json`;
-  `docs/PORTS.md` (the doors).
+- **Does:** perception: perceives each saying it is handed and writes it to the
+  shared log (`perceive` in `spine/perceive.mjs`); hears music with senses of
+  its own (`hear` in `spine/hear.mjs`, `senses/`).
+- **Doesn't include:** the reader (that is Panini: khora holds no reader of
+  words; `native/`, the proxy and the installer its README still describes are
+  not on main); artifact generation (that is penelope); reasoning to a
+  conclusion (that is janus); the reading/research UI (that is holodeck).
+- **Finds at:** `README.md`; `spine/`; `senses/`.
