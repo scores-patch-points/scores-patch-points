@@ -1,0 +1,8 @@
+{
+ "offers": {
+  "whole.test": "whole/test.mjs"
+ },
+ "tests": [
+  "whole"
+ ]
+}
