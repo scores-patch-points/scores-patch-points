@@ -1,6 +1,6 @@
 {
  "config": {
-  "edition": ["khora", "janus", "penelope", "Panini", "Zenodotus", "pharos", "tekne", "Foldbase", "scores-patch-points"]
+  "edition": ["khora", "janus", "penelope", "Panini", "Zenodotus", "pharos", "tekne"]
  },
  "offers": {
   "whole.test": "whole/test.mjs"
