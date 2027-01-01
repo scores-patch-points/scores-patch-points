@@ -13,7 +13,7 @@ jobs:
           node-version: 22
       - name: CLAUDE.md is the generated kit
         run: |
-          echo "c828335647f7f08ddcac858a3a241c8f8df0dc731fe3775a6a9bdb89790e654c  CLAUDE.md" | sha256sum -c -
+          echo "322869cc4cd2a1159e2b2caf9463cf8499cf1535bb23e03de6b5be9366a3049e  CLAUDE.md" | sha256sum -c -
       - name: language is read by the reader, not a pattern (nexus rule 8, the text-regex ratchet)
         run: |
           if [ -f gym/text-regex-baseline.jsonl ] || [ -f text-regex-baseline.jsonl ]; then
